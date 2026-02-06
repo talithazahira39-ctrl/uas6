@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌳 FamilyTree.id - Buat Silsilah Keluargamu!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-tree"></i>
+                <span>FamilyTree.id</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" onclick="showSection('home')">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#tree" class="nav-link" onclick="showSection('tree')">
+                    <i class="fas fa-project-diagram"></i> My Tree
+                </a>
+                <a href="#members" class="nav-link" onclick="showSection('members')">
+                    <i class="fas fa-users"></i> Members
+                </a>
+                <a href="#add" class="nav-link" onclick="showSection('add')">
+                    <i class="fas fa-user-plus"></i> Add
+                </a>
+                <a href="#about" class="nav-link" onclick="showSection('about')">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn-outline" onclick="exportTree()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn-primary" onclick="shareTree()">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+            
+            <button class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Buat Silsilah Keluarga Digitalmu</h1>
+                    <p class="hero-subtitle">
+                        Simpan dan visualisasikan hubungan keluarga dengan mudah. 
+                        Gratis, simpel, dan bisa diakses di mana saja!
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-lg" onclick="showSection('add')">
+                            <i class="fas fa-plus-circle"></i> Mulai Tambah Anggota
+                        </button>
+                        <button class="btn-secondary btn-lg" onclick="showSample()">
+                            <i class="fas fa-eye"></i> Lihat Contoh
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="tree-preview">
+                        <div class="preview-node root">
+                            <i class="fas fa-home"></i>
+                            <span>Keluarga Utama</span>
+                        </div>
+                        <div class="preview-branch">
+                            <div class="preview-node parent">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Ayah</span>
+                            </div>
+                            <div class="preview-node parent">
+                                <i class="fas fa-user-female"></i>
+                                <span>Ibu</span>
+                            </div>
+                        </div>
+                        <div class="preview-node child">
+                            <i class="fas fa-user"></i>
+                            <span>Anak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <h2 class="section-title">Kenapa Pilih FamilyTree.id?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Privasi Terjaga</h3>
+                        <p>Data keluarga Anda aman dan tidak dibagikan ke pihak lain.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>Real-time Update</h3>
+                        <p>Perubahan langsung terlihat di semua device yang terkoneksi.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h3>Mudah Dibagikan</h3>
+                        <p>Bagikan link tree keluarga ke saudara atau teman.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Responsive</h3>
+                        <p>Akses dari smartphone, tablet, atau komputer.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h3 id="totalMembers">3</h3>
+                        <p>Total Anggota</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <div>
+                        <h3 id="treeDepth">2</h3>
+                        <p>Level Keluarga</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-link"></i>
+                    <div>
+                        <h3 id="totalRelations">2</h3>
+                        <p>Hubungan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tree Visualization Section -->
+        <section id="tree" class="section">
+            <div class="tree-header">
+                <h2 class="section-title">
+                    <i class="fas fa-project-diagram"></i> Silsilah Keluarga
+                </h2>
+                <div class="tree-controls">
+                    <button class="btn-outline" onclick="zoomIn()">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="btn-outline" onclick="zoomOut()">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="btn-outline" onclick="resetView()">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </button>
+                    <select class="tree-filter" onchange="filterTree(this.value)">
+                        <option value="all">Semua Anggota</option>
+                        <option value="parents">Orang Tua Saja</option>
+                        <option value="children">Anak-anak Saja</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tree-container" id="treeVisualization">
+                <!-- Tree akan dirender oleh JavaScript -->
+                <div class="tree-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Memuat silsilah keluarga...</p>
+                </div>
+            </div>
+
+            <div class="tree-info">
+                <div class="info-card">
+                    <h4><i class="fas fa-info-circle"></i> Informasi Tree</h4>
+                    <div class="info-grid">
+                        <div>
+                            <p class="info-label">Nama Keluarga</p>
+                            <p id="familyName">Keluarga Dharmawan</p>
+                        </div>
+                        <div>
+                            <p class="info-label">Anggota Aktif</p>
+                            <p id="activeMembers">3 orang</p>
+                        </div>
+                        <div>
+                            <p class="info-label">Tertua</p>
+                            <p id="oldestMember">Budi Dharmawan</p>
+                        </div>
+                        <div>
+                            <p class="info-label">Termuda</p>
+                            <p id="youngestMember">Talitha Zahira</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Members List Section -->
+        <section id="members" class="section">
+            <div class="members-header">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i> Daftar Anggota Keluarga
+                </h2>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchMember" placeholder="Cari anggota keluarga..." 
+                           oninput="searchMembers(this.value)">
+                </div>
+            </div>
+
+            <div class="members-filter">
+                <button class="filter-btn active" onclick="setFilter('all')">Semua</button>
+                <button class="filter-btn" onclick="setFilter('parents')">Orang Tua</button>
+                <button class="filter-btn" onclick="setFilter('children')">Anak</button>
+                <button class="filter-btn" onclick="setFilter('siblings')">Saudara</button>
+                <button class="filter-btn" onclick="setFilter('grandparents')">Kakek/Nenek</button>
+            </div>
+
+            <div class="members-grid" id="membersList">
+                <!-- Daftar anggota akan di-generate oleh JavaScript -->
+            </div>
+
+            <div class="empty-state" id="emptyMembers" style="display: none;">
+                <i class="fas fa-users-slash"></i>
+                <h3>Belum ada anggota keluarga</h3>
+                <p>Mulai dengan menambahkan anggota pertama!</p>
+                <button class="btn-primary" onclick="showSection('add')">
+                    <i class="fas fa-user-plus"></i> Tambah Anggota Pertama
+                </button>
+            </div>
+        </section>
+
+        <!-- Add Member Section -->
+        <section id="add" class="section">
+            <div class="add-header">
+                <h2 class="section-title">
+                    <i class="fas fa-user-plus"></i> Tambah Anggota Keluarga
+                </h2>
+                <div class="form-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <span>Data Diri</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <span>Hubungan</span>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span>Konfirmasi</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="addMemberForm" class="member-form">
+                <div class="form-step active" id="step1">
+                    <h3>Informasi Dasar</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-signature"></i> Nama Lengkap *</label>
+                            <input type="text" id="name" required placeholder="Contoh: Budi Dharmawan">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nickname"><i class="fas fa-user-tag"></i> Nama Panggilan</label>
+                            <input type="text" id="nickname" placeholder="Contoh: Pak Budi">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender"><i class="fas fa-venus-mars"></i> Jenis Kelamin *</label>
+                            <select id="gender" required>
+                                <option value="">Pilih jenis kelamin</option>
+                                <option value="male">Laki-laki</option>
+                                <option value="female">Perempuan</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="birthDate"><i class="fas fa-birthday-cake"></i> Tanggal Lahir</label>
+                            <input type="date" id="birthDate">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="birthPlace"><i class="fas fa-map-marker-alt"></i> Tempat Lahir</label>
+                            <input type="text" id="birthPlace" placeholder="Kota kelahiran">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="notes"><i class="fas fa-sticky-note"></i> Catatan Tambahan</label>
+                            <textarea id="notes" rows="3" placeholder="Informasi lain tentang anggota..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-outline" onclick="resetForm()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">
+                            Lanjut <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-step" id="step2">
+                    <h3>Hubungan Keluarga</h3>
+                    <div class="relationship-section">
+                        <div class="relationship-card">
+                            <h4><i class="fas fa-user-friends"></i> Orang Tua</h4>
+                            <p>Pilih orang tua dari anggota ini (bisa kosong untuk pendiri keluarga)</p>
+                            <div class="parent-selection">
+                                <div class="parent-option">
+                                    <label for="father">Ayah</label>
+                                    <select id="father">
+                                        <option value="">Pilih ayah...</option>
+                                    </select>
+                                </div>
+                                <div class="parent-option">
+                                    <label for="mother">Ibu</label>
+                                    <select id="mother">
+                                        <option value="">Pilih ibu...</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relationship-card">
+                            <h4><i class="fas fa-ring"></i> Pasangan</h4>
+                            <p>Pilih pasangan (suami/istri) jika sudah menikah</p>
+                            <select id="spouse">
+                                <option value="">Pilih pasangan...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="relationship-card">
+                            <h4><i class="fas fa-baby"></i> Anak-anak</h4>
+                            <p>Pilih anak-anak dari anggota ini</p>
+                            <div class="children-selection" id="childrenList">
+                                <!-- Daftar anak akan diisi -->
+                            </div>
+                            <button type="button" class="btn-outline btn-sm" onclick="addChild()">
+                                <i class="fas fa-plus"></i> Tambah Anak
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-outline" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button type="button" class="btn-primary" onclick="nextStep()">
+                            Lanjut <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-step" id="step3">
+                    <h3>Konfirmasi Data</h3>
+                    <div class="confirmation-card">
+                        <div class="preview-member">
+                            <div class="preview-avatar" id="previewAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="preview-info">
+                                <h4 id="previewName">-</h4>
+                                <p id="previewDetails">-</p>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-relationships">
+                            <h5><i class="fas fa-link"></i> Hubungan Keluarga</h5>
+                            <div class="preview-grid">
+                                <div>
+                                    <p class="preview-label">Ayah:</p>
+                                    <p id="previewFather">-</p>
+                                </div>
+                                <div>
+                                    <p class="preview-label">Ibu:</p>
+                                    <p id="previewMother">-</p>
+                                </div>
+                                <div>
+                                    <p class="preview-label">Pasangan:</p>
+                                    <p id="previewSpouse">-</p>
+                                </div>
+                                <div>
+                                    <p class="preview-label">Anak-anak:</p>
+                                    <p id="previewChildren">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-outline" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Edit
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Simpan Anggota
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="about-header">
+                <h2 class="section-title">
+                    <i class="fas fa-info-circle"></i> Tentang Aplikasi
+                </h2>
+            </div>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Tujuan Pendidikan</h3>
+                    <p>
+                        Aplikasi ini dikembangkan sebagai proyek Ujian Akhir Semester 
+                        <strong>Matematika Informatika</strong> untuk mendemonstrasikan implementasi 
+                        struktur data pohon (tree) dalam bentuk silsilah keluarga digital.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">LocalStorage</span>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-user-graduate"></i> Data Pembuat</h3>
+                    <div class="creator-info">
+                        <div class="creator-avatar">
+                            TZ
+                        </div>
+                        <div class="creator-details">
+                            <h4>Talitha Zahira Dharmawan</h4>
+                            <p><i class="fas fa-id-card"></i> NIM: 252505016</p>
+                            <p><i class="fas fa-university"></i> Program Studi: Sistem Informasi</p>
+                            <p><i class="fas fa-layer-group"></i> Level: Simple 3-Node Tree</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Dosen Pengampu</h3>
+                    <div class="lecturer-info">
+                        <div class="lecturer-avatar">
+                            IS
+                        </div>
+                        <div class="lecturer-details">
+                            <h4>Iin Sholihin, M.Kom</h4>
+                            <p><i class="fas fa-id-badge"></i> NIDN: 5943765666130312</p>
+                            <p><i class="fas fa-link"></i> Website: 
+                                <a href="https://kangsolihin.web.id" target="_blank">kangsolihin.web.id</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-cogs"></i> Fitur yang Dikembangkan</h3>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Input anggota keluarga dinamis</li>
+                        <li><i class="fas fa-check-circle"></i> Visualisasi tree interaktif</li>
+                        <li><i class="fas fa-check-circle"></i> Sistem penyimpanan lokal</li>
+                        <li><i class="fas fa-check-circle"></i> Ekspor data ke JSON</li>
+                        <li><i class="fas fa-check-circle"></i> Pencarian anggota</li>
+                        <li><i class="fas fa-check-circle"></i> Filter berdasarkan hubungan</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-shield-alt"></i> Privasi & Keamanan</h3>
+                    <p>
+                        <i class="fas fa-lock"></i> <strong>Data Anda aman!</strong> Semua informasi 
+                        disimpan hanya di browser Anda (localStorage) dan tidak dikirim ke server mana pun.
+                    </p>
+                    <div class="privacy-tips">
+                        <p><i class="fas fa-lightbulb"></i> Tips:</p>
+                        <ul>
+                            <li>Gunakan fitur export untuk backup data</li>
+                            <li>Jangan hapus data localStorage jika ingin menyimpan</li>
+                            <li>Bagikan hanya dengan orang terpercaya</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fas fa-tree"></i>
+                <span>FamilyTree.id</span>
+                <p>Buat dan kelola silsilah keluarga dengan mudah</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#home" onclick="showSection('home')">Home</a>
+                <a href="#tree" onclick="showSection('tree')">Tree</a>
+                <a href="#members" onclick="showSection('members')">Members</a>
+                <a href="#add" onclick="showSection('add')">Add</a>
+                <a href="#about" onclick="showSection('about')">About</a>
+            </div>
+            
+            <div class="footer-actions">
+                <button class="btn-outline btn-sm" onclick="clearData()">
+                    <i class="fas fa-trash-alt"></i> Reset Data
+                </button>
+                <button class="btn-primary btn-sm" onclick="exportTree()">
+                    <i class="fas fa-download"></i> Backup
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 FamilyTree.id - UAS Matematika Informatika</p>
+            <p>Dibuat dengan <i class="fas fa-heart" style="color: #ff4757;"></i> oleh Talitha Zahira Dharmawan</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Import Modal -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-import"></i> Import Data Keluarga</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Pilih file JSON yang sebelumnya diexport:</p>
+                <input type="file" id="importFile" accept=".json" class="file-input">
+                <div class="modal-actions">
+                    <button class="btn-outline" onclick="closeModal()">Batal</button>
+                    <button class="btn-primary" onclick="importData()">Import</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
